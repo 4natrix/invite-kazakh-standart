@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover" />
+  <title>Айбек & Айгерим | Свадьба</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Marck+Script&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #153645;
+      background: #f8f5ef;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      padding: 30px 20px;
+      background:
+        linear-gradient(rgba(7, 39, 56, 0.68), rgba(7, 39, 56, 0.72)),
+        url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      opacity: 0.15;
+      background-repeat: no-repeat;
+      background-size: contain;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      top: 20px;
+      left: 20px;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path fill='%23d4b161' d='M50 6c8 10 15 13 25 13-6 5-9 10-9 17 0 7 3 12 9 17-10 0-17 4-25 13-8-9-15-13-25-13 6-5 9-10 9-17 0-7-3-12-9-17 10 0 17-3 25-13zm0 20c-6 6-11 9-18 10 5 4 7 8 7 14s-2 10-7 14c7 1 12 4 18 10 6-6 11-9 18-10-5-4-7-8-7-14s2-10 7-14c-7-1-12-4-18-10z'/></svg>");
+    }
+
+    .hero::after {
+      right: 20px;
+      bottom: 20px;
+      transform: rotate(180deg);
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path fill='%23d4b161' d='M50 6c8 10 15 13 25 13-6 5-9 10-9 17 0 7 3 12 9 17-10 0-17 4-25 13-8-9-15-13-25-13 6-5 9-10 9-17 0-7-3-12-9-17 10 0 17-3 25-13zm0 20c-6 6-11 9-18 10 5 4 7 8 7 14s-2 10-7 14c7 1 12 4 18 10 6-6 11-9 18-10-5-4-7-8-7-14s2-10 7-14c-7-1-12-4-18-10z'/></svg>");
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 920px;
+      color: white;
+      animation: fadeUp 1s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-pre {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.36em;
+      color: #dbc385;
+      margin-bottom: 18px;
+    }
+
+    .hero-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      font-weight: 700;
+      line-height: 1.04;
+      color: #fff7e8;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .hero-script {
+      font-family: 'Marck Script', cursive;
+      font-size: 2.35rem;
+      color: #f0d999;
+      margin-bottom: 14px;
+    }
+
+    .hero-date {
+      font-size: 1rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.92);
+      margin-bottom: 28px;
+    }
+
+    .hero-text {
+      max-width: 660px;
+      margin: 0 auto 30px;
+      color: rgba(255,255,255,0.9);
+      line-height: 1.8;
+      font-size: 0.98rem;
+    }
+
+    .timer-section {
+      display: inline-block;
+      width: 100%;
+      max-width: 720px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(212, 177, 97, 0.22);
+      border-radius: 24px;
+      padding: 24px 18px;
+      backdrop-filter: blur(6px);
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .timer-item {
+      background: rgba(255,255,255,0.07);
+      border-radius: 18px;
+      padding: 16px 10px;
+      border: 1px solid rgba(212, 177, 97, 0.14);
+    }
+
+    .timer-number {
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: #fff7e8;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .timer-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #d9caa7;
+    }
+
+    .location-badge {
+      margin-top: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(212, 177, 97, 0.22);
+      color: #fff5da;
+      font-size: 0.92rem;
+    }
+
+    .section {
+      padding: 90px 0;
+    }
+
+    .section-alt {
+      background: #f3ede2;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-pre {
+      color: #b38a33;
+      text-transform: uppercase;
+      letter-spacing: 0.32em;
+      font-size: 0.78rem;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.1rem;
+      color: #153645;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-text {
+      max-width: 660px;
+      margin: 0 auto;
+      color: #5a6e79;
+      line-height: 1.8;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .info-card {
+      background: white;
+      border: 1px solid rgba(179, 138, 51, 0.18);
+      border-radius: 28px;
+      padding: 30px;
+      box-shadow: 0 14px 34px rgba(21, 54, 69, 0.06);
+    }
+
+    .info-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #f6edd7;
+      color: #b38a33;
+      font-size: 1.2rem;
+      margin-bottom: 18px;
+    }
+
+    .info-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.05rem;
+      color: #153645;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .info-card p {
+      color: #5d6f79;
+      line-height: 1.8;
+      font-size: 0.98rem;
+    }
+
+    .map-wrap {
+      margin-top: 26px;
+      overflow: hidden;
+      border-radius: 28px;
+      border: 1px solid rgba(179, 138, 51, 0.18);
+      box-shadow: 0 14px 34px rgba(21, 54, 69, 0.06);
+    }
+
+    .map-wrap iframe {
+      width: 100%;
+      height: 360px;
+      border: 0;
+      display: block;
+      filter: saturate(0.9);
+    }
+
+    .map-buttons {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .map-btn,
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      transition: .2s ease;
+    }
+
+    .map-btn {
+      background: white;
+      color: #153645;
+      border: 1px solid rgba(179, 138, 51, 0.24);
+    }
+
+    .contact-btn {
+      background: linear-gradient(135deg, #d5b166, #b48b39);
+      color: #153645;
+      font-weight: 600;
+      box-shadow: 0 12px 24px rgba(180, 139, 57, 0.18);
+    }
+
+    .map-btn:hover,
+    .contact-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .contact-box {
+      margin-top: 28px;
+      background: linear-gradient(135deg, #ffffff, #f8f1e4);
+      border: 1px solid rgba(179, 138, 51, 0.18);
+      border-radius: 28px;
+      padding: 34px 26px;
+      text-align: center;
+      box-shadow: 0 14px 34px rgba(21, 54, 69, 0.06);
+    }
+
+    .contact-box h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.25rem;
+      color: #153645;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .contact-box p {
+      color: #60717b;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    footer {
+      padding: 40px 20px 90px;
+      text-align: center;
+      color: #5d6f79;
+      font-size: 0.95rem;
+      background: #f3ede2;
+    }
+
+    .footer-names {
+      font-family: 'Marck Script', cursive;
+      font-size: 2.1rem;
+      color: #b38a33;
+      margin-bottom: 10px;
+    }
+
+    .music-player {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 50;
+    }
+
+    .music-btn {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 14px 20px;
+      background: linear-gradient(135deg, #d5b166, #b48b39);
+      color: #153645;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      box-shadow: 0 12px 24px rgba(180, 139, 57, 0.22);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    @media (max-width: 900px) {
+      .hero-names { font-size: 4rem; }
+      .info-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 700px) {
+      .timer-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-names { font-size: 3.15rem; }
+      .hero-script { font-size: 2rem; }
+      .section { padding: 70px 0; }
+      .section-title { font-size: 2.5rem; }
+      .map-wrap iframe { height: 300px; }
+    }
+
+    @media (max-width: 520px) {
+      html { font-size: 14px; }
+      .hero-names { font-size: 2.6rem; }
+      .location-badge { width: 100%; justify-content: center; }
+      .music-player { left: 16px; right: 16px; }
+      .music-btn { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-pre">Үйлену тойына шақыру</div>
+      <h1 class="hero-names">Айбек & Айгерим</h1>
+      <div class="hero-script">Ұлы тойға қош келдіңіздер</div>
+      <div class="hero-date">26 маусым 2026</div>
+
+      <p class="hero-text">
+        Сіздерді ақ ниетпен, зор қуанышпен өміріміздегі ең маңызды күнге шақырамыз.
+        Бұл кешті сіздермен бірге өткізсек, мерекеміздің сәні арта түседі.
+      </p>
+
+      <div class="timer-section">
+        <div class="timer-grid">
+          <div class="timer-item">
+            <div class="timer-number" id="days">00</div>
+            <div class="timer-label">Күн</div>
+          </div>
+          <div class="timer-item">
+            <div class="timer-number" id="hours">00</div>
+            <div class="timer-label">Сағат</div>
+          </div>
+          <div class="timer-item">
+            <div class="timer-number" id="minutes">00</div>
+            <div class="timer-label">Минут</div>
+          </div>
+          <div class="timer-item">
+            <div class="timer-number" id="seconds">00</div>
+            <div class="timer-label">Секунд</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="location-badge">
+        <i class="fas fa-location-dot"></i>
+        Астана • «Дәстүрлік» мейрамханасы • 18:00
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-pre">Негізгі ақпарат</div>
+        <h2 class="section-title">Сіздерді асыға күтеміз</h2>
+        <p class="section-text">
+          Тойға қатысты маңызды ақпараттың барлығы төменде көрсетілген.
+        </p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-icon"><i class="fas fa-calendar-heart"></i></div>
+          <h3>Күні мен уақыты</h3>
+          <p>
+            Жұма, 26 маусым 2026 жыл<br>
+            Қонақтарды қарсы алу — 18:00<br>
+            Тойдың басталуы — 18:30
+          </p>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon"><i class="fas fa-location-dot"></i></div>
+          <h3>Өтетін орны</h3>
+          <p>
+            «Дәстүрлік» мейрамханасы<br>
+            Астана қ., Тәуелсіздік даңғылы, 15
+          </p>
+        </div>
+      </div>
+
+      <div class="map-wrap">
+        <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A8b8c8d8e8f8a8b8c8d8e8f8a8b8c8d8e8f8a8b&source=constructor" loading="lazy"></iframe>
+      </div>
+
+      <div class="map-buttons">
+        <a href="https://yandex.kz/maps/163/astana/?ll=71.430%2C51.160&z=17" target="_blank" class="map-btn">
+          <i class="fas fa-map"></i> Яндекс
+        </a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Тауелсиздик+15+Астана" target="_blank" class="map-btn">
+          <i class="fab fa-google"></i> Google
+        </a>
+        <a href="https://2gis.kz/astana/geo/123456789" target="_blank" class="map-btn">
+          <i class="fas fa-location-arrow"></i> 2GIS
+        </a>
+      </div>
+
+      <div class="contact-box">
+        <h3>Қатысуды растаңыз</h3>
+        <p>Өтінеміз, келетіндігіңізді бізге хабарлаңыз.</p>
+        <a href="tel:+77771234567" class="contact-btn">
+          <i class="fas fa-phone"></i>
+          Ұйымдастырушыға қоңырау шалу
+        </a>
+        <p style="margin-top:16px; margin-bottom:0;">Айгүл • +7 (777) 123-45-67</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-names">Айбек & Айгерим</div>
+    <div>26 маусым 2026 • Қуанышымызға ортақ болыңыздар</div>
+  </footer>
+
+  <div class="music-player">
+    <button class="music-btn" id="musicToggle">
+      <i class="fas fa-music"></i>
+      <span>Музыка</span>
+    </button>
+    <audio id="bgMusic" loop preload="auto">
+      <source src="https://assets.mixkit.co/music/493/493.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <script>
+    const weddingDate = new Date('2026-06-26T18:00:00').getTime();
+
+    function updateTimer() {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+
+      if (distance <= 0) {
+        ['days', 'hours', 'minutes', 'seconds'].forEach(id => {
+          document.getElementById(id).textContent = '00';
+        });
+        return;
+      }
+
+      document.getElementById('days').textContent =
+        String(Math.floor(distance / (1000 * 60 * 60 * 24))).padStart(2, '0');
+      document.getElementById('hours').textContent =
+        String(Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+      document.getElementById('minutes').textContent =
+        String(Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+      document.getElementById('seconds').textContent =
+        String(Math.floor((distance % (1000 * 60)) / 1000)).padStart(2, '0');
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    const music = document.getElementById('bgMusic');
+    const toggleBtn = document.getElementById('musicToggle');
+    let isPlaying = false;
+
+    toggleBtn.addEventListener('click', function () {
+      if (isPlaying) {
+        music.pause();
+        toggleBtn.innerHTML = '<i class="fas fa-music"></i><span>Музыка</span>';
+      } else {
+        music.play();
+        toggleBtn.innerHTML = '<i class="fas fa-pause"></i><span>Пауза</span>';
+      }
+      isPlaying = !isPlaying;
+    });
+  </script>
+</body>
+</html>
